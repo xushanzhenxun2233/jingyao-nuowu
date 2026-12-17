@@ -331,7 +331,7 @@ public class MainActivity extends Activity {
 
         addFeature(card, R.drawable.ic_shield, "先授权 Root 才能开始", "首次使用需要在 KernelSU / Magisk 管理器中允许本应用，未授权不会执行任何命令。");
         addFeature(card, R.drawable.ic_clean, "只清垃圾，不碰数据", "仅清理缓存、日志、回收站；游戏目录与系统核心应用已写死排除。");
-        addFeature(card, R.drawable.ic_palette, "Material You 壁纸取色", "界面配色强制取自系统壁纸（Monet 动态色），随壁纸自动变化。");
+        addFeature(card, R.drawable.ic_palette, "Material You 壁纸取色", "Android 12+ 配色强制取自系统壁纸（Monet 动态色）；Android 9–11 无动态取色接口，自动使用品牌青色。");
 
         final TextView status = tv("", 13, p.error, false);
         status.setGravity(Gravity.CENTER);

@@ -9,11 +9,11 @@
 
 ### 手机端（靖妖傩舞 App）
 - **Material Design 3**：深/浅色主题跟随系统，圆角大卡片、胶囊按钮、MD3 对话框与消息条
-- **强制壁纸取色（Material You）**：读取系统 Monet 动态色（`system_accent*` / `system_neutral*`），配色随壁纸变化
+- **强制壁纸取色（Material You）**：Android 12+ 读取系统 Monet 动态色（`system_accent*` / `system_neutral*`），配色随壁纸变化；Android 9–11 无动态取色接口，自动使用品牌青色方案
 - **首次使用先授权**：首次启动进入引导页，说明用途与安全边界；授权 Root 成功后才进入主页并自动扫描
 - **清理前可选、可看**：每个可清理目录是一张卡片，带复选框、类别、App、完整路径、大小和「这是干啥的」说明；清理确认框按类别逐条列出清什么、有什么用、几项、多大、预计释放多少
 - **RAM 清理**：`am kill-all` + 释放页缓存，清理前后对比可用 RAM
-- 包名 `com.wb.qingyu`，最低 Android 12（API 31）
+- 包名 `com.wb.qingyu`，最低 Android 9（API 28）
 
 ### PC 端（adb）
 - 纯 Python 3 标准库实现，**无第三方依赖**
@@ -51,7 +51,7 @@
 │   ├── qingyu_pc.py          # PC 版清理工具
 │   └── 启动-靖妖傩舞PC版.bat
 ├── releases/
-│   └── 靖妖傩舞-v2.0.apk
+│   └── 靖妖傩舞-v2.1.apk
 └── docs/icon.png
 ```
 
@@ -59,7 +59,7 @@
 
 ### 安装 App
 ```bash
-adb install -r releases/靖妖傩舞-v2.0.apk
+adb install -r releases/靖妖傩舞-v2.1.apk
 ```
 首次打开：在引导页点「授权 Root 并开始」，在 KernelSU / Magisk 管理器里允许「靖妖傩舞」即可。
 
