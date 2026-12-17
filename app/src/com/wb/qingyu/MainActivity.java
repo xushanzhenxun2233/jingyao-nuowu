@@ -329,7 +329,7 @@ public class MainActivity extends Activity {
         clp.topMargin = dp(28);
         col.addView(card, clp);
 
-        addFeature(card, R.drawable.ic_shield, "先授权 Root 才能开始", "首次使用需要你在 KernelSU 管理器中允许本应用，未授权不会执行任何命令。");
+        addFeature(card, R.drawable.ic_shield, "先授权 Root 才能开始", "首次使用需要在 KernelSU / Magisk 管理器中允许本应用，未授权不会执行任何命令。");
         addFeature(card, R.drawable.ic_clean, "只清垃圾，不碰数据", "仅清理缓存、日志、回收站；游戏目录与系统核心应用已写死排除。");
         addFeature(card, R.drawable.ic_palette, "Material You 壁纸取色", "界面配色强制取自系统壁纸（Monet 动态色），随壁纸自动变化。");
 
@@ -349,7 +349,7 @@ public class MainActivity extends Activity {
         scp.topMargin = dp(12);
         col.addView(scopeBtn, scp);
 
-        TextView note = tv("授权后可在 KernelSU 管理器随时撤回", 12, p.onSurfaceVariant, false);
+        TextView note = tv("授权后可在 KernelSU / Magisk 管理器随时撤回", 12, p.onSurfaceVariant, false);
         note.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         nlp.topMargin = dp(14);
@@ -378,7 +378,7 @@ public class MainActivity extends Activity {
                                 } else {
                                     authBtn.setEnabled(true);
                                     authBtn.setText("重新授权");
-                                    status.setText("未获得授权：请打开 KernelSU 管理器 → 超级用户 → 打开「靖妖傩舞」开关，再点上方按钮重试");
+                                    status.setText("未获得授权：请打开 KernelSU / Magisk 管理器 → 超级用户 → 打开「靖妖傩舞」开关，再点上方按钮重试");
                                 }
                             }
                         });
@@ -559,7 +559,7 @@ public class MainActivity extends Activity {
                             if (scanAfter) doScan();
                             else if (items.isEmpty()) doScan();
                         } else {
-                            sumSub.setText("未获得 Root 授权，请在 KernelSU 管理器中允许「靖妖傩舞」");
+                            sumSub.setText("未获得 Root 授权，请在 KernelSU / Magisk 管理器中允许「靖妖傩舞」");
                             showSnack("Root 未授权，无法扫描");
                         }
                     }
@@ -874,7 +874,7 @@ public class MainActivity extends Activity {
 
     // ================= Root shell =================
     private static final String[] SU_PATHS = {
-            "su", "/system/bin/su", "/system/xbin/su", "/data/adb/ksu/bin/su", "/sbin/su"
+            "su", "/system/bin/su", "/system/xbin/su", "/product/bin/su", "/data/adb/ksu/bin/su", "/sbin/su"
     };
 
     private String runRoot(String script) {
