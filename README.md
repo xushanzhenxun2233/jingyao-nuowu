@@ -16,9 +16,14 @@
 - 包名 `com.wb.qingyu`，最低 Android 9（API 28）
 
 ### PC 端（adb）
+- 开头显示 **Powered By 椰子味 · 靖妖傩舞 Android 专项清理工具**
 - 纯 Python 3 标准库实现，**无第三方依赖**
+- **自带 adb 与 Google USB 驱动**（`pc/adb/`、`pc/drivers/`），空白电脑也能直接运行；识别不到手机时运行 `pc/安装驱动.bat` 一键装驱动
+- **内置 USB 调试教程**：启动时若无设备自动显示，交互中按 `t` 随时查看（连点版本号 7 次 → 开发者选项 → 开启 USB 调试）
 - 支持 **普通模式（免 root）** 与 **Root 模式**（先检测 `su`，未授权会提示去 KernelSU/Magisk 给 Shell 授权）
 - 自动扫描并列表，每个类别带 `[x]/[ ]` 勾选与说明；`d` 查看目录明细，`m` 清理 RAM，`r` 重扫
+- **疑似广告弹窗风险 App 检查**（按 `x` 或 `--risk`）：逐个检查第三方应用的无障碍服务、悬浮窗权限、通知使用权、包名关键词（极速版 / WiFi / 天气 / 清理 / 赚钱 等）以及是否主流厂商应用，列出风险原因，可直接输入编号卸载
+  - 作者本人的 App（`com.wb.qingyu`、`com.fenglunshi.clock`、`com.jinpengchuike.app`、`com.yanqijian.budgettracker`、`com.xiafengguan`、`com.yechahujian.app`）与游戏已白名单排除，不会误报
 - 支持非交互参数，方便脚本化
 
 ## 🗂 清理范围与安全边界
@@ -48,8 +53,12 @@
 │   ├── res/
 │   └── src/com/wb/qingyu/MainActivity.java
 ├── pc/
-│   ├── qingyu_pc.py          # PC 版清理工具
-│   └── 启动-靖妖傩舞PC版.bat
+│   ├── qingyu_pc.py          # PC 版清理工具（清理 + 广告风险 App 检查）
+│   ├── 启动-靖妖傩舞PC版.bat  # Windows 一键启动（自动探测 Python）
+│   ├── 安装驱动.bat          # 一键安装自带 Google USB 驱动（需管理员）
+│   ├── 使用教程.txt          # USB 调试教程与功能说明
+│   ├── adb/                  # 自带 adb（adb.exe + DLL）
+│   └── drivers/usb_driver/   # Google USB 驱动
 ├── releases/
 │   └── 靖妖傩舞-v2.1.apk
 └── docs/icon.png
@@ -79,6 +88,17 @@ python pc/qingyu_pc.py --mode root --clean 2,3,6 --yes    # 直接清指定类�
 python pc/qingyu_pc.py --mode normal --clean all --yes    # 普通模式清全部可用类别
 ```
 Windows 可直接双击 `pc/启动-靖妖傩舞PC版.bat`。设备需开启 USB 调试并授权本电脑。
+
+**手机开启 USB 调试（第一次用）：**
+1. 设置 → 关于手机 → 连续点击「版本号」7 次（小米/红米点「OS 版本」，vivo 点「软件版本号」）直到提示已处于开发者模式
+2. 返回 设置 → 系统 / 更多设置 → 开发者选项 → 打开「USB 调试」（小米/红米再开「USB 安装」「USB 调试（安全设置）」）
+3. 数据线连电脑 → 手机弹窗「允许 USB 调试吗？」→ 勾选「一律允许」→ 允许
+4. 双击 `pc/启动-靖妖傩舞PC版.bat`；识别不到手机先运行 `pc/安装驱动.bat`
+
+```bash
+python pc/qingyu_pc.py --risk                      # 只检查疑似广告弹窗风险 App
+python pc/qingyu_pc.py --uninstall 包名 --yes       # 卸载指定包名（谨慎）
+```
 
 ## ⚠️ 免责声明
 - 清理前请确认已勾选的类别与说明；回收站清空后不可恢复。
