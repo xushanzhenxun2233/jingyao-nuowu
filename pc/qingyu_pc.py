@@ -55,7 +55,40 @@ echo "SCAN_DONE"
 
 
 def find_adb():
-    for c in (shutil.which("adb"), r"C:\Android\adb.exe", r"C:\Android\adb", r"C:\platform-tools\adb.exe"):
+    """系统里可能装了多个 adb（例如 System32 里那个老版本无法启动 daemon）。
+    依次用 `adb devices` 实测，优先选能列出设备的那个。"""
+    cands = []
+    env = os.environ.get("ADB_PATH")
+    if env:
+        cands.append(env)
+    cands += [r"C:/Android/adb.exe", r"C:/Android/adb"]
+    w = shutil.which("adb") or shutil.which("adb.exe")
+    if w:
+        cands.append(w)
+    cands += [
+        r"C:/platform-tools/adb.exe",
+        os.path.expandvars(r"%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe"),
+        os.path.expandvars(r"%USERPROFILE%\AppData\Local\Android\Sdk\platform-tools\adb.exe"),
+    ]
+    seen = set()
+    fallback = None
+    for c in cands:
+        if not c or c.lower() in seen or not os.path.exists(c):
+            continue
+        seen.add(c.lower())
+        try:
+            pr = subprocess.run([c, "devices"], capture_output=True, timeout=20)
+            out = pr.stdout.decode("utf-8", "replace")
+            if "List of devices attached" in out:
+                if "\tdevice" in out:
+                    return c
+                if fallback is None:
+                    fallback = c
+        except Exception:
+            pass
+    if fallback:
+        return fallback
+    for c in cands:
         if c and os.path.exists(c):
             return c
     return None
@@ -96,6 +129,8 @@ def pick_device(arg=None):
     devs = list_devices()
     if not devs:
         print("未发现已连接的设备，请打开 USB 调试并授权本电脑。")
+        print("当前使用的 adb：%s" % (ADB or "未找到"))
+        print("排查：1) 手机是否弹出「允许 USB 调试」并点了允许；2) 换根数据线或重插；3) 命令行执行 adb devices 看状态是否为 device")
         sys.exit(1)
     if arg and arg in devs:
         return arg
@@ -360,7 +395,7 @@ def main():
     elif mode != "normal":
         print("--mode 只能是 normal 或 root")
         sys.exit(1)
-    print("设备：%s    模式：%s" % (dev, "Root 模式" if root else "普通模式（免 root，仅外部存储与商店缓存）"))
+    print("设备：%s    模式：%s    ADB：%s" % (dev, "Root 模式" if root else "普通模式（免 root，仅外部存储与商店缓存）", ADB))
     if clean is not None:
         items = scan(dev, root)
         avail = set(c for c in CATS if CATS[c][2] == "both" or root)
