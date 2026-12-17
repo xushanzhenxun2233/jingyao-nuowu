@@ -189,7 +189,7 @@ def app_of(path):
     for i, s in enumerate(segs):
         if s == "data" and i + 2 < len(segs) and segs[i + 1] == "data":
             return segs[i + 2]
-        if s == "data" and i + 3 < len(segs) and segs[i + 1] == "Android":
+        if s == "Android" and i + 3 < len(segs) and segs[i + 1] == "data":
             return segs[i + 2]
     return segs[-1] if segs else path
 
