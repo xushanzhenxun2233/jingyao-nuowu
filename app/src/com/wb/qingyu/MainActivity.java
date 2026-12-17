@@ -736,7 +736,7 @@ public class MainActivity extends Activity {
         String[] segs = path.split("/");
         for (int i = 0; i < segs.length; i++) {
             if (segs[i].equals("data") && i + 2 < segs.length && segs[i + 1].equals("data")) return segs[i + 2];
-            if (segs[i].equals("data") && i + 3 < segs.length && segs[i + 1].equals("Android")) return segs[i + 2];
+            if (segs[i].equals("Android") && i + 3 < segs.length && segs[i + 1].equals("data")) return segs[i + 2];
         }
         return segs.length > 0 ? segs[segs.length - 1] : path;
     }
